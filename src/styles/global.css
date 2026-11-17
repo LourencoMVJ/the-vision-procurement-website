@@ -1,19 +1,69 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
 @import 'tailwindcss';
 
-/* Design tokens: ajustar à identidade visual da The Vision Procurement */
+/* Tokens: preto, cinzas, branco quente e dourado do logótipo */
 @theme {
-  --color-surface: oklch(98% 0 0);
-  --color-ink: oklch(18% 0 0);
-  --color-accent: oklch(68% 0.21 250);
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+
+  --color-ink: #121212;
+  --color-ink-soft: #3a3a3a;
+  --color-mute: #646464;
+  --color-line: #e7e4dc;
+  --color-surface: #fbfaf7;
+  --color-stone: #efede8;
+
+  --color-gold-100: #f5edd8;
+  --color-gold-400: #d3af59;
+  --color-gold-500: #c09a3e;
+  --color-gold-600: #a8842f;
+  --color-gold-700: #7a5f1c;
+
+  --shadow-card: 0 1px 2px rgb(18 18 18 / 0.04), 0 8px 24px -12px rgb(18 18 18 / 0.14);
+  --shadow-float: 0 18px 50px -18px rgb(18 18 18 / 0.35);
+}
+
+@utility container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1200px;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 body {
   background-color: var(--color-surface);
   color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-600);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
