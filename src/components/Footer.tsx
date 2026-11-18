@@ -79,9 +79,12 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <p className="container-x py-5 text-xs text-white/50">
-          © {YEAR} The Vision Procurement. Todos os direitos reservados.
-        </p>
+        <div className="container-x flex flex-col gap-1 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {YEAR} The Vision Procurement. Todos os direitos reservados.</p>
+          <p>
+            Powered by <span className="font-semibold text-white/70">LOMAVI Industrie,SU,LDA</span>
+          </p>
+        </div>
       </div>
     </footer>
   )
