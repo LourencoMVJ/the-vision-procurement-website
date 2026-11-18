@@ -17,6 +17,24 @@ const photos = [
   { in: 'Jato Comercial Sobre Nuvens ao Entardecer.png', out: 'modo-aereo', widths: [640, 1080] },
   { in: 'Navio cargueiro ao pôr do sol_en.png', out: 'modo-maritimo', widths: [640, 1080] },
   { in: 'Caminhão contêiner ao pôr do sol.png', out: 'modo-misto', widths: [640, 1080] },
+  { in: 'Materiais de Construção em Destaque.png', out: 'prod-construcao', widths: [480, 800] },
+  { in: 'Equipamentos Industriais em Destaque.png', out: 'prod-equipamentos', widths: [480, 800] },
+  {
+    in: 'Conjunto de Móveis para Escritório Moderno.png',
+    out: 'prod-mobiliario',
+    widths: [480, 800],
+  },
+  {
+    in: 'Conjunto de tecnologia moderna em branco.png',
+    out: 'prod-eletronicos',
+    widths: [480, 800],
+  },
+  { in: 'Peças Automóveis Metálicas em Estúdio.png', out: 'prod-pecas', widths: [480, 800] },
+  {
+    in: 'Estação de Embalagem Organizada no Armazém.png',
+    out: 'prod-suprimentos',
+    widths: [480, 800],
+  },
 ]
 
 // Logótipo: o PNG original já tem alfa; só normalizamos as cores.
