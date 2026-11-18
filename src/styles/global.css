@@ -2,6 +2,9 @@
 @import '@fontsource-variable/plus-jakarta-sans';
 @import 'tailwindcss';
 
+/* Laptops: 1024px a 1599px de largura, qualquer altura (ex. 1366x768, 1536x864) */
+@custom-variant laptop (@media (min-width: 1024px) and (max-width: 1599px));
+
 /* Tokens: preto, cinzas, branco quente e dourado do logótipo */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
