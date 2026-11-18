@@ -1,14 +1,9 @@
 import {
   Anchor,
-  Armchair,
-  BrickWall,
-  Boxes,
   ClipboardList,
-  Cog,
   FileCheck,
   Gauge,
   Handshake,
-  Laptop,
   Layers,
   type LucideIcon,
   MapPinned,
@@ -20,7 +15,6 @@ import {
   Ship,
   SlidersHorizontal,
   Truck,
-  Wrench,
 } from 'lucide-react'
 
 /** Fonte única de todo o texto do site. */
@@ -71,13 +65,13 @@ export const navigation = {
 }
 
 export const hero = {
-  eyebrow: 'Procurement e importação · China e Moçambique',
   title: 'Encontramos, compramos e importamos da China para Moçambique.',
   text: 'Uma solução completa para localizar produtos e fornecedores na China, realizar a compra e organizar o transporte internacional até Moçambique.',
   primaryCta: 'Solicitar Cotação',
   secondaryCta: 'Falar no WhatsApp',
   route: {
-    label: 'Rota internacional',
+    label: 'Rota',
+    ariaLabel: 'Rota internacional da China para Moçambique',
     from: { code: 'CHN', name: 'China' },
     to: { code: 'MOZ', name: 'Moçambique' },
   },
@@ -86,7 +80,6 @@ export const hero = {
 type Item = { title: string; text: string; icon: LucideIcon }
 
 export const services = {
-  eyebrow: 'O que fazemos',
   title: 'Uma solução completa de procurement e importação',
   text: 'Cuidamos de todo o processo, da procura do produto à entrega em Moçambique.',
   items: [
@@ -109,7 +102,6 @@ export const services = {
 }
 
 export const modes = {
-  eyebrow: 'Modalidades de envio',
   title: 'Escolha a modalidade de transporte ideal para a sua carga',
   text: 'Soluções flexíveis de acordo com o seu prazo, volume e orçamento.',
   items: [
@@ -138,21 +130,43 @@ export const modes = {
 }
 
 export const products = {
-  eyebrow: 'Categorias de produtos',
   title: 'O que podemos ajudar a encontrar e importar',
   text: 'Diversas categorias de produtos e materiais para diferentes necessidades.',
   items: [
-    { title: 'Materiais de Construção', icon: BrickWall },
-    { title: 'Equipamentos Industriais', icon: Cog },
-    { title: 'Mobiliário', icon: Armchair },
-    { title: 'Produtos Electrónicos', icon: Laptop },
-    { title: 'Peças e Acessórios', icon: Wrench },
-    { title: 'Suprimentos Diversos', icon: Boxes },
-  ] satisfies { title: string; icon: LucideIcon }[],
+    {
+      title: 'Materiais de Construção',
+      image: 'prod-construcao',
+      alt: 'Blocos, tijolos, cimento, vergalhões e chapa metálica',
+    },
+    {
+      title: 'Equipamentos Industriais',
+      image: 'prod-equipamentos',
+      alt: 'Empilhadora, quadro elétrico, motor, bomba e compressor',
+    },
+    {
+      title: 'Mobiliário',
+      image: 'prod-mobiliario',
+      alt: 'Secretária, cadeiras, armários e estantes de escritório',
+    },
+    {
+      title: 'Produtos Electrónicos',
+      image: 'prod-eletronicos',
+      alt: 'Portátil, tablet, telemóvel, câmara, relógio e auscultadores',
+    },
+    {
+      title: 'Peças e Acessórios',
+      image: 'prod-pecas',
+      alt: 'Disco de travão, amortecedor, rolamento, filtros e velas',
+    },
+    {
+      title: 'Suprimentos Diversos',
+      image: 'prod-suprimentos',
+      alt: 'Caixas de cartão, palete, película, fita e leitor de códigos',
+    },
+  ],
 }
 
 export const steps = {
-  eyebrow: 'Como funciona',
   title: 'Um processo simples, seguro e transparente',
   text: 'Acompanhamos cada etapa para que importe com tranquilidade.',
   items: [
@@ -185,7 +199,6 @@ export const steps = {
 }
 
 export const whyUs = {
-  eyebrow: 'Porque escolher a The Vision Procurement',
   title: 'O seu parceiro estratégico de confiança',
   text: 'Mais do que logística, oferecemos uma parceria completa para tornar as suas importações da China simples, seguras e eficientes.',
   items: [
