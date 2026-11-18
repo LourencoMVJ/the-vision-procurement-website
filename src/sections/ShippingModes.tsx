@@ -11,12 +11,7 @@ export function ShippingModes() {
       className="bg-white py-16 md:py-24"
     >
       <div className="container-x">
-        <SectionHeading
-          id="modalidades-titulo"
-          eyebrow={modes.eyebrow}
-          title={modes.title}
-          text={modes.text}
-        />
+        <SectionHeading id="modalidades-titulo" title={modes.title} text={modes.text} />
 
         <ul className="mt-10 grid gap-5 md:grid-cols-3">
           {modes.items.map(({ title, text, icon: Icon, image, alt }) => (

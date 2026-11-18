@@ -31,12 +31,7 @@ export function HowItWorks() {
       className="bg-white py-16 md:py-24"
     >
       <div className="container-x">
-        <SectionHeading
-          id="como-funciona-titulo"
-          eyebrow={steps.eyebrow}
-          title={steps.title}
-          text={steps.text}
-        />
+        <SectionHeading id="como-funciona-titulo" title={steps.title} text={steps.text} />
 
         <div className="relative mt-12">
           <div

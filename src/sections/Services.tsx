@@ -7,19 +7,14 @@ export function Services() {
   return (
     <section id="servicos" aria-labelledby="servicos-titulo" className="bg-surface py-16 md:py-24">
       <div className="container-x">
-        <SectionHeading
-          id="servicos-titulo"
-          eyebrow={services.eyebrow}
-          title={services.title}
-          text={services.text}
-        />
+        <SectionHeading id="servicos-titulo" title={services.title} text={services.text} />
 
-        <ul className="mt-10 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+        <ul className="mt-10 grid items-stretch gap-4 md:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)]">
           {services.items.map(({ title, text, icon: Icon }, index) => (
             <Fragment key={title}>
               <li
                 data-reveal
-                className="flex gap-4 rounded-2xl bg-white p-5 shadow-card ring-1 ring-line transition-shadow duration-300 hover:shadow-float"
+                className="flex flex-col gap-4 rounded-2xl bg-white p-5 lg:flex-row shadow-card ring-1 ring-line transition-shadow duration-300 hover:shadow-float"
               >
                 <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-gold-100 text-gold-700">
                   <Icon size={24} strokeWidth={1.75} aria-hidden />
@@ -30,7 +25,7 @@ export function Services() {
                 </div>
               </li>
               {index < services.items.length - 1 && (
-                <li aria-hidden className="hidden items-center md:flex">
+                <li aria-hidden className="hidden items-center lg:flex">
                   <span className="grid size-8 place-items-center rounded-full bg-white text-ink-soft shadow-card ring-1 ring-line">
                     <ChevronRight size={16} />
                   </span>

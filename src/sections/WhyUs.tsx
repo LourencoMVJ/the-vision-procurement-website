@@ -10,12 +10,7 @@ export function WhyUs() {
     >
       <div className="container-x grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
         <div>
-          <SectionHeading
-            id="porque-escolher-titulo"
-            eyebrow={whyUs.eyebrow}
-            title={whyUs.title}
-            text={whyUs.text}
-          />
+          <SectionHeading id="porque-escolher-titulo" title={whyUs.title} text={whyUs.text} />
         </div>
 
         <ul className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-3">
