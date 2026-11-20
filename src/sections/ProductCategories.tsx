@@ -4,11 +4,15 @@ import { products } from '@/data/content'
 
 export function ProductCategories() {
   return (
-    <section id="produtos" aria-labelledby="produtos-titulo" className="bg-surface py-16 md:py-24">
-      <div className="container-x">
+    <section
+      id="produtos"
+      aria-labelledby="produtos-titulo"
+      className="bg-[#e6e6e6] py-16 md:py-24"
+    >
+      <div className="container-x min-[1600px]:max-w-[1600px]">
         <SectionHeading id="produtos-titulo" title={products.title} text={products.text} />
 
-        <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6 min-[1600px]:gap-5">
           {products.items.map(({ title, image, alt }) => (
             <li
               key={title}
@@ -27,7 +31,7 @@ export function ProductCategories() {
                   className="size-full object-cover transition duration-500 group-hover:scale-105"
                 />
               </div>
-              <h3 className="px-3 py-3 text-center font-sans text-[0.8rem] font-bold leading-snug tracking-normal text-ink">
+              <h3 className="px-3 py-3 text-center font-sans text-[0.8rem] font-bold min-[1600px]:text-[0.95rem] leading-snug tracking-normal text-ink">
                 {title}
               </h3>
             </li>

@@ -1,34 +1,63 @@
-import { SectionHeading } from '@/components/ui/SectionHeading'
+import { Picture } from '@/components/ui/Picture'
 import { whyUs } from '@/data/content'
+
+const BACKDROP_WIDTHS = [1280, 2000] as const
 
 export function WhyUs() {
   return (
     <section
       id="porque-escolher"
       aria-labelledby="porque-escolher-titulo"
-      className="bg-surface py-16 md:py-24"
+      className="relative isolate overflow-hidden bg-[#f4ece0] py-16 md:py-24 lg:py-28"
     >
-      <div className="container-x grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-        <div>
-          <SectionHeading id="porque-escolher-titulo" title={whyUs.title} text={whyUs.text} />
-        </div>
+      {/* Porto ao amanhecer: o céu fica atrás do texto e os contentores/navio nos cantos. */}
+      <Picture
+        name="porto-parceiro"
+        widths={BACKDROP_WIDTHS}
+        sizes="100vw"
+        alt=""
+        aria-hidden
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 -z-20 size-full object-cover object-[35%_100%] lg:object-bottom"
+      />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-white/55 lg:bg-transparent" />
 
-        <ul className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-3">
-          {whyUs.items.map(({ title, icon: Icon }) => (
+      <div className="container-x grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+        <header>
+          <h2
+            id="porque-escolher-titulo"
+            data-reveal
+            className="text-[clamp(1.9rem,1.2rem+1.9vw,2.6rem)] font-extrabold leading-[1.08] tracking-tight text-ink"
+          >
+            {whyUs.titleLead}
+            <span className="block bg-gradient-to-r from-gold-700 to-gold-500 bg-clip-text text-transparent">
+              {whyUs.titleAccent}
+            </span>
+          </h2>
+          <span aria-hidden data-reveal className="mt-5 block h-1 w-16 rounded-full bg-gold-600" />
+          <p data-reveal className="mt-6 max-w-md text-base leading-relaxed text-mute">
+            {whyUs.text}
+          </p>
+        </header>
+
+        <ul className="grid grid-cols-2 sm:grid-cols-3">
+          {whyUs.items.map(({ title, image }) => (
             <li
               key={title}
               data-reveal
-              className="group flex flex-col items-center gap-3 border-b border-r border-line bg-white px-4 py-7 text-center transition-colors duration-300 hover:bg-gold-100"
+              className="flex flex-col items-center gap-3 rounded-lg bg-white/[0.27] p-[17px] text-center ring-1 ring-ink/10 backdrop-blur-[7px]"
             >
-              <Icon
-                size={30}
-                strokeWidth={1.5}
-                aria-hidden
-                className="text-ink-soft transition-colors group-hover:text-gold-700"
+              <img
+                src={image}
+                alt=""
+                width={56}
+                height={56}
+                loading="lazy"
+                decoding="async"
+                className="size-14 object-contain drop-shadow-[0_6px_8px_rgb(90_60_10/0.25)]"
               />
-              <h3 className="font-sans text-[0.82rem] font-semibold leading-snug tracking-normal text-ink">
-                {title}
-              </h3>
+              <h3 className="font-sans text-[14px] font-semibold leading-snug text-ink">{title}</h3>
             </li>
           ))}
         </ul>

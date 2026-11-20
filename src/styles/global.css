@@ -16,7 +16,16 @@
   --color-line: #e7e4dc;
   --color-surface: #fbfaf7;
   --color-stone: #efede8;
+  --color-pearl-light: #f7f1e7;
+  --color-pearl-base: #eae4dc;
+  --color-pearl-shadow: #d7d0c7;
+  --color-pearl-accent: #d4c7b0;
+  --color-silver-light: #f4f4f4;
+  --color-silver-base: #e6e6e6;
+  --color-silver-shadow: #949494;
+  --color-silver-metal: #c0c1c4;
 
+  --color-gold-soft: #b89a62;
   --color-gold-100: #f5edd8;
   --color-gold-400: #d3af59;
   --color-gold-500: #c09a3e;
@@ -25,6 +34,40 @@
 
   --shadow-card: 0 1px 2px rgb(18 18 18 / 0.04), 0 8px 24px -12px rgb(18 18 18 / 0.14);
   --shadow-float: 0 18px 50px -18px rgb(18 18 18 / 0.35);
+}
+
+/* Champagne Pearl: luz creme no canto superior direito, sombra cinza-bege no inferior esquerdo */
+@utility bg-champagne-pearl {
+  background-color: var(--color-pearl-base);
+  background-image:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--color-pearl-accent) 14%, transparent) 0%,
+      transparent 32%
+    ),
+    radial-gradient(130% 100% at 100% 0%, var(--color-pearl-light) 0%, transparent 62%),
+    radial-gradient(110% 100% at 0% 100%, var(--color-pearl-shadow) 0%, transparent 68%);
+}
+
+/* Satin Silver: brilho prateado no topo direito, sombra cinza-claro fria no lado oposto */
+@utility bg-satin-silver {
+  background-color: var(--color-silver-base);
+  background-image:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--color-silver-metal) 80%, transparent) 0%,
+      transparent 32%
+    ),
+    radial-gradient(130% 100% at 100% 0%, var(--color-silver-light) 0%, transparent 62%),
+    radial-gradient(110% 100% at 0% 100%, var(--color-silver-shadow) 0%, transparent 68%);
+}
+
+/* Prata suave (Modalidades): luz no topo direito, sombra cinza no canto oposto */
+@utility bg-soft-silver {
+  background-color: #fbfaf7;
+  background-image:
+    radial-gradient(130% 100% at 100% 0%, #f4f4f4 0%, transparent 62%),
+    radial-gradient(110% 100% at 0% 100%, #b3b3b3 0%, transparent 68%);
 }
 
 @utility container-x {

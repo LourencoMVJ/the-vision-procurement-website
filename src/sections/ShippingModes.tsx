@@ -8,13 +8,13 @@ export function ShippingModes() {
     <section
       id="modalidades"
       aria-labelledby="modalidades-titulo"
-      className="bg-white py-16 md:py-24"
+      className="bg-soft-silver py-16 md:py-24"
     >
       <div className="container-x">
         <SectionHeading id="modalidades-titulo" title={modes.title} text={modes.text} />
 
         <ul className="mt-10 grid gap-5 md:grid-cols-3">
-          {modes.items.map(({ title, text, icon: Icon, image, alt }) => (
+          {modes.items.map(({ title, text, image, alt }) => (
             <li
               key={title}
               data-reveal
@@ -36,10 +36,7 @@ export function ShippingModes() {
               />
               <div className="flex items-end justify-between gap-4 p-6">
                 <div>
-                  <h3 className="flex items-center gap-2.5 text-2xl font-extrabold">
-                    <Icon size={26} strokeWidth={1.75} aria-hidden />
-                    {title}
-                  </h3>
+                  <h3 className="text-2xl font-extrabold">{title}</h3>
                   <p className="mt-2 max-w-[17rem] text-sm leading-relaxed text-white/80">{text}</p>
                 </div>
                 <a

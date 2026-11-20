@@ -102,33 +102,35 @@ export function Hero() {
         <aside
           data-hero
           aria-label={hero.route.ariaLabel}
-          className="w-full max-w-sm rounded-2xl bg-ink/50 p-5 text-white shadow-float ring-1 ring-white/20 backdrop-blur-md lg:absolute lg:bottom-10 lg:right-8 lg:w-80 laptop:bottom-8 laptop:w-72 laptop:p-4"
+          className="group w-full max-w-sm lg:absolute lg:bottom-10 lg:right-8 lg:w-80 laptop:bottom-8 laptop:w-72"
         >
-          <p className="flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-gold-400">
-            <Plane size={14} aria-hidden />
-            {hero.route.label}
-          </p>
-          <div className="mt-3 flex items-center gap-4">
-            <div>
-              <p className="font-display text-2xl font-extrabold leading-none laptop:text-xl">
-                {hero.route.from.code}
-              </p>
-              <p className="mt-1 text-xs text-white/65">{hero.route.from.name}</p>
-            </div>
-            <div ref={track} aria-hidden className="relative h-6 flex-1">
-              <div className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-white/35" />
-              <span
-                ref={plane}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-gold-400"
-              >
-                <Plane size={20} className="rotate-45 fill-current" />
-              </span>
-            </div>
-            <div className="text-right">
-              <p className="font-display text-2xl font-extrabold leading-none laptop:text-xl">
-                {hero.route.to.code}
-              </p>
-              <p className="mt-1 text-xs text-white/65">{hero.route.to.name}</p>
+          <div className="rounded-2xl bg-white/45 p-5 text-ink shadow-[0_10px_34px_-14px_rgb(0_0_0/0.35)] ring-1 ring-white/50 backdrop-blur-md transition-[translate] duration-300 ease-out group-hover:-translate-y-1 laptop:p-4">
+            <p className="flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-gold-700">
+              <Plane size={14} aria-hidden />
+              {hero.route.label}
+            </p>
+            <div className="mt-3 flex items-center gap-4">
+              <div>
+                <p className="font-display text-2xl font-extrabold leading-none laptop:text-xl">
+                  {hero.route.from.code}
+                </p>
+                <p className="mt-1 text-xs text-mute">{hero.route.from.name}</p>
+              </div>
+              <div ref={track} aria-hidden className="relative h-6 flex-1">
+                <div className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-ink/30" />
+                <span
+                  ref={plane}
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-gold-600"
+                >
+                  <Plane size={20} className="rotate-45 fill-current" />
+                </span>
+              </div>
+              <div className="text-right">
+                <p className="font-display text-2xl font-extrabold leading-none laptop:text-xl">
+                  {hero.route.to.code}
+                </p>
+                <p className="mt-1 text-xs text-mute">{hero.route.to.name}</p>
+              </div>
             </div>
           </div>
         </aside>

@@ -1,37 +1,40 @@
-import { ChevronRight } from 'lucide-react'
-import { Fragment } from 'react'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { services } from '@/data/content'
 
 export function Services() {
   return (
-    <section id="servicos" aria-labelledby="servicos-titulo" className="bg-surface py-16 md:py-24">
+    <section
+      id="servicos"
+      aria-labelledby="servicos-titulo"
+      className="bg-[#ecebea] py-16 md:py-24"
+    >
       <div className="container-x">
         <SectionHeading id="servicos-titulo" title={services.title} text={services.text} />
 
-        <ul className="mt-10 grid items-stretch gap-4 md:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)]">
-          {services.items.map(({ title, text, icon: Icon }, index) => (
-            <Fragment key={title}>
-              <li
-                data-reveal
-                className="flex flex-col gap-4 rounded-2xl bg-white p-5 lg:flex-row shadow-card ring-1 ring-line transition-shadow duration-300 hover:shadow-float"
-              >
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-gold-100 text-gold-700">
-                  <Icon size={24} strokeWidth={1.75} aria-hidden />
-                </span>
-                <div>
-                  <h3 className="text-base font-bold leading-snug text-ink">{title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-mute">{text}</p>
-                </div>
-              </li>
-              {index < services.items.length - 1 && (
-                <li aria-hidden className="hidden items-center lg:flex">
-                  <span className="grid size-8 place-items-center rounded-full bg-white text-ink-soft shadow-card ring-1 ring-line">
-                    <ChevronRight size={16} />
-                  </span>
-                </li>
-              )}
-            </Fragment>
+        <ul className="mt-10 grid items-stretch gap-4 md:grid-cols-3">
+          {services.items.map(({ title, text, image, imageLayout }) => (
+            <li key={title} data-reveal>
+              <div className="relative h-full overflow-hidden rounded-2xl bg-white/50 px-6 pb-7 pt-6 backdrop-blur-[23px] [box-shadow:0_0_0_1px_#fff,0_1px_0_#f2f2f2,0_2px_0_#e7e7e7,0_3px_0_#dcdcdc,0_9px_14px_-8px_rgba(18,18,18,0.43)]">
+                <img
+                  src={image}
+                  alt=""
+                  aria-hidden
+                  width={imageLayout.size}
+                  height={imageLayout.size}
+                  loading="lazy"
+                  decoding="async"
+                  style={{
+                    width: imageLayout.size,
+                    height: imageLayout.size,
+                    right: imageLayout.right,
+                    bottom: imageLayout.bottom,
+                  }}
+                  className="pointer-events-none absolute object-contain object-bottom-right"
+                />
+                <h3 className="relative text-[17px] font-bold leading-snug text-ink">{title}</h3>
+                <p className="relative mt-2 pr-24 text-sm leading-relaxed text-mute">{text}</p>
+              </div>
+            </li>
           ))}
         </ul>
       </div>

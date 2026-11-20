@@ -1,21 +1,20 @@
 import {
-  Anchor,
   ClipboardList,
   FileCheck,
-  Gauge,
-  Handshake,
-  Layers,
   type LucideIcon,
   MapPinned,
-  Package,
   PackageCheck,
-  Plane,
   Search,
-  ShieldCheck,
-  Ship,
-  SlidersHorizontal,
-  Truck,
 } from 'lucide-react'
+import procurementIcon from '@/assets/icons/servico-procurement.svg'
+import logisticaIcon from '@/assets/icons/servico-logistica.svg'
+import importacaoIcon from '@/assets/icons/servico-importacao.svg'
+import camadasIcon from '@/assets/icons/parceiro-layers.svg'
+import lupaIcon from '@/assets/icons/parceiro-search.svg'
+import ancoraIcon from '@/assets/icons/parceiro-anchor.svg'
+import escudoIcon from '@/assets/icons/parceiro-shield.svg'
+import controlosIcon from '@/assets/icons/parceiro-sliders.svg'
+import apertoIcon from '@/assets/icons/parceiro-handshake.svg'
 
 /** Fonte única de todo o texto do site. */
 
@@ -79,6 +78,9 @@ export const hero = {
 
 type Item = { title: string; text: string; icon: LucideIcon }
 
+/** `progress` (0 a 1) é a posição do passo ao longo da trajetória da secção "Como funciona". */
+type StepItem = Item & { progress: number }
+
 export const services = {
   title: 'Uma solução completa de procurement e importação',
   text: 'Cuidamos de todo o processo, da procura do produto à entrega em Moçambique.',
@@ -86,19 +88,28 @@ export const services = {
     {
       title: 'Procurement na China',
       text: 'Encontramos os produtos e fornecedores ideais, com negociação segura.',
-      icon: Search,
+      image: procurementIcon,
+      imageLayout: { size: 99, right: -13, bottom: -12 },
     },
     {
       title: 'Compra e Logística',
       text: 'Realizamos a compra, consolidamos a carga e organizamos o transporte.',
-      icon: Package,
+      image: logisticaIcon,
+      imageLayout: { size: 98, right: -1, bottom: -15 },
     },
     {
       title: 'Importação para Moçambique',
       text: 'Acompanhamos o processo até à chegada da mercadoria.',
-      icon: FileCheck,
+      image: importacaoIcon,
+      imageLayout: { size: 100, right: -5, bottom: -5 },
     },
-  ] satisfies Item[],
+  ] satisfies {
+    title: string
+    text: string
+    image: string
+    /** Tamanho e deslocamento (px) do ícone, a partir do canto inferior direito do cartão. */
+    imageLayout: { size: number; right: number; bottom: number }
+  }[],
 }
 
 export const modes = {
@@ -108,21 +119,18 @@ export const modes = {
     {
       title: 'Aéreo',
       text: 'Mais rápido para mercadorias urgentes, leves ou de maior valor.',
-      icon: Plane,
       image: 'modo-aereo',
       alt: 'Avião comercial a voar sobre as nuvens ao entardecer',
     },
     {
       title: 'Marítimo',
       text: 'Mais económico para grandes volumes e contentores.',
-      icon: Ship,
       image: 'modo-maritimo',
       alt: 'Navio porta-contentores no mar ao pôr do sol',
     },
     {
       title: 'Misto',
       text: 'Combinação estratégica (aéreo, marítimo e terrestre) para optimizar prazo e custo.',
-      icon: Truck,
       image: 'modo-misto',
       alt: 'Camião com contentor numa autoestrada ao pôr do sol',
     },
@@ -174,42 +182,47 @@ export const steps = {
       title: 'O seu pedido',
       text: 'Informe o produto ou material que pretende.',
       icon: ClipboardList,
+      progress: 0.08,
     },
     {
       title: 'Procuramos fornecedores',
       text: 'Identificamos e avaliamos as melhores opções na China.',
       icon: Search,
+      progress: 0.29,
     },
     {
       title: 'Apresentamos a solução',
       text: 'Enviamos a proposta com produto, preço, transporte e prazos.',
       icon: FileCheck,
+      progress: 0.5,
     },
     {
       title: 'Compra e envio',
       text: 'Realizamos a compra, preparamos a carga e organizamos o transporte.',
       icon: PackageCheck,
+      progress: 0.72,
     },
     {
       title: 'Acompanhamento',
       text: 'Acompanhamos todo o processo até à entrega em Moçambique.',
       icon: MapPinned,
+      progress: 0.94,
     },
-  ] satisfies Item[],
+  ] satisfies StepItem[],
 }
 
 export const whyUs = {
-  title: 'O seu parceiro estratégico de confiança',
+  titleLead: 'O seu parceiro',
+  titleAccent: 'estratégico de confiança',
   text: 'Mais do que logística, oferecemos uma parceria completa para tornar as suas importações da China simples, seguras e eficientes.',
   items: [
-    { title: 'Serviço completo (end‑to‑end)', icon: Layers },
-    { title: 'Apoio na procura de produtos', icon: Search },
-    { title: 'Diferentes modalidades de envio', icon: Anchor },
-    { title: 'Acompanhamento do processo', icon: ShieldCheck },
-    { title: 'Soluções ajustadas a cada carga', icon: SlidersHorizontal },
-    { title: 'Foco em eficiência e confiança', icon: Handshake },
-  ] satisfies { title: string; icon: LucideIcon }[],
-  highlight: { icon: Gauge },
+    { title: 'Serviço completo (end‑to‑end)', image: camadasIcon },
+    { title: 'Apoio na procura de produtos', image: lupaIcon },
+    { title: 'Diferentes modalidades de envio', image: ancoraIcon },
+    { title: 'Acompanhamento do processo', image: escudoIcon },
+    { title: 'Soluções ajustadas a cada carga', image: controlosIcon },
+    { title: 'Foco em eficiência e confiança', image: apertoIcon },
+  ] satisfies { title: string; image: string }[],
 }
 
 export const finalCta = {
