@@ -110,7 +110,7 @@ export function HowItWorks() {
       ref={root}
       id="como-funciona"
       aria-labelledby="como-funciona-titulo"
-      className="bg-champagne-pearl py-16 md:py-24"
+      className="blend-top blend-bottom relative isolate bg-champagne-pearl py-16 [--blend-from:#eae4dc] [--blend-to:#f4ece0] md:py-24"
     >
       <div className="container-x">
         <SectionHeading id="como-funciona-titulo" title={steps.title} text={steps.text} />

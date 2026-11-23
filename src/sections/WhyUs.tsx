@@ -8,7 +8,7 @@ export function WhyUs() {
     <section
       id="porque-escolher"
       aria-labelledby="porque-escolher-titulo"
-      className="relative isolate overflow-hidden bg-[#f4ece0] py-16 md:py-24 lg:py-28"
+      className="blend-top blend-bottom relative isolate overflow-hidden bg-[#f4ece0] pb-44 pt-16 [--blend-from:#f4ece0] [--blend-h:10rem] [--blend-to:#121212] md:pt-24 lg:pt-28"
     >
       {/* Porto ao amanhecer: o céu fica atrás do texto e os contentores/navio nos cantos. */}
       <Picture
