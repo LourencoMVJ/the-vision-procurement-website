@@ -55,12 +55,12 @@ export const navigation = {
         { label: 'Importação', href: '#servicos' },
       ],
     },
-    { label: 'Como Funciona', href: '#como-funciona' },
     { label: 'Produtos', href: '#produtos' },
-    { label: 'Sobre Nós', href: '#porque-escolher' },
-    { label: 'Contacto', href: '#contacto' },
+    { label: 'Como Funciona', href: '#como-funciona' },
+    { label: 'Sobre Nós', href: '/sobre.html' },
+    { label: 'Contacto', href: '/contacto.html' },
   ] satisfies NavLink[],
-  cta: { label: 'Solicitar Cotação', href: '#cotacao' },
+  cta: { label: 'Solicitar Cotação', href: '/contacto.html' },
 }
 
 export const hero = {
@@ -230,4 +230,48 @@ export const finalCta = {
   text: 'Fale connosco e receba apoio para encontrar o produto certo e definir a melhor solução de importação.',
   primary: 'Solicitar Cotação',
   secondary: 'Falar no WhatsApp',
+}
+
+// TODO: confirmar com o cliente. Respostas redigidas sem prazos, valores ou taxas (dependem de cada pedido).
+export const faq = {
+  title: 'Perguntas frequentes',
+  text: 'As dúvidas mais comuns de quem quer importar da China para Moçambique.',
+  items: [
+    {
+      question: 'Que tipo de produtos podem ser importados?',
+      answer:
+        'Materiais de construção, máquinas e equipamentos, mobiliário, produtos para o dia a dia e muito mais. Se não encontra a sua categoria, fale connosco: procuramos o produto e o fornecedor certos para si.',
+    },
+    {
+      question: 'Como pedir uma cotação?',
+      answer:
+        'Basta indicar o produto ou material que pretende, a quantidade e o destino em Moçambique. Analisamos o pedido e enviamos uma proposta com produto, preço, transporte e prazos.',
+    },
+    {
+      question: 'Quais são as modalidades de transporte?',
+      answer:
+        'Trabalhamos com transporte aéreo, marítimo e misto. O aéreo é o mais rápido, o marítimo o mais económico para grandes volumes e o misto combina as duas soluções conforme a sua carga.',
+    },
+    {
+      question: 'Quanto tempo demora uma importação?',
+      answer:
+        'Depende do produto, do fornecedor e da modalidade escolhida. Na proposta indicamos sempre o prazo previsto para o seu pedido, antes de avançar com a compra.',
+    },
+    {
+      question: 'Vocês tratam de todo o processo?',
+      answer:
+        'Sim. Acompanhamos o pedido de ponta a ponta: procura de fornecedores, negociação, compra, preparação da carga, transporte e entrega em Moçambique.',
+    },
+    {
+      question: 'Posso acompanhar o meu pedido?',
+      answer:
+        'Sim. Mantemos o contacto consigo em cada etapa, para que saiba sempre em que ponto está a sua importação.',
+    },
+  ],
+}
+
+// TODO: confirmar com o cliente os meios de pagamento aceites (M-Pesa, e-Mola e transferência vêm do sistema; mKesh, cartões e PayPal por validar).
+export const payments = {
+  title: 'Métodos de pagamento',
+  text: 'Pague com a solução que lhe for mais conveniente.',
 }

@@ -1,9 +1,11 @@
 import { Footer } from '@/components/Footer'
 import { Navbar } from '@/components/Navbar'
 import { useSmoothScrollAndReveal } from '@/hooks/useSmoothScrollAndReveal'
-import { FinalCta } from '@/sections/FinalCta'
+// TEMP: secção oculta - import { FinalCta } from '@/sections/FinalCta'
+import { Faq } from '@/sections/Faq'
 import { Hero } from '@/sections/Hero'
-import { HowItWorks } from '@/sections/HowItWorks'
+import { PaymentMethods } from '@/sections/PaymentMethods'
+import { ProcessColumns } from '@/sections/ProcessColumns'
 import { ProductCategories } from '@/sections/ProductCategories'
 import { Services } from '@/sections/Services'
 import { ShippingModes } from '@/sections/ShippingModes'
@@ -26,9 +28,11 @@ export default function App() {
         <Services />
         <ShippingModes />
         <ProductCategories />
-        <HowItWorks />
+        <PaymentMethods />
+        <ProcessColumns />
+        <Faq />
         <WhyUs />
-        <FinalCta />
+        {/* TEMP: oculto - <FinalCta /> */}
       </main>
       <Footer />
     </>
