@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório · Fundo de "Um processo simples"</title>
+<style>
+  :root { --bg:#1b1b1d; --panel:#242427; --line:#38383d; --txt:#ececee; --mute:#9a9aa2; --gold:#c09a3e; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--txt); font:14px/1.45 system-ui, sans-serif; display:grid; grid-template-columns:320px 1fr; height:100vh }
+  aside { background:var(--panel); border-right:1px solid var(--line); padding:18px; overflow:auto }
+  h1 { font-size:15px; margin:0 0 4px } p.s { color:var(--mute); margin:0 0 16px; font-size:12.5px }
+  h2 { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:20px 0 8px }
+  .sw { display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+  .sw button { border:2px solid var(--line); border-radius:10px; height:54px; cursor:pointer; color:#222; font-size:11px; font-weight:600; display:flex; align-items:flex-end; justify-content:center; padding:0 0 4px }
+  .sw button.on { border-color:var(--gold); box-shadow:0 0 0 2px #c09a3e55 }
+  .row { display:flex; gap:8px; align-items:center; margin:6px 0 }
+  .row label { flex:1; color:var(--mute) } input[type=color]{ width:44px; height:30px; border:0; background:none; padding:0 }
+  input[type=text]{ width:92px; background:#17171a; border:1px solid var(--line); color:var(--txt); border-radius:6px; padding:5px 7px }
+  button.b { background:#2f2f34; border:1px solid var(--line); color:var(--txt); border-radius:8px; padding:7px 10px; cursor:pointer }
+  button.b.on { background:var(--gold); color:#1b1b1d; border-color:var(--gold) }
+  .seg { display:flex; gap:6px; flex-wrap:wrap }
+  .ctx { display:flex; height:22px; border-radius:6px; overflow:hidden; border:1px solid var(--line); margin-top:6px }
+  .ctx i { flex:1; font-style:normal; font-size:10px; display:grid; place-items:center; color:#333 }
+  main { display:flex; justify-content:center; background:#0f0f10; overflow:auto }
+  iframe { border:0; background:#fff; height:100%; width:1440px; max-width:100% }
+  #out { width:100%; background:#17171a; border:1px solid var(--line); color:var(--txt); border-radius:8px; padding:8px; font:12px ui-monospace, monospace; margin-top:8px; min-height:64px }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Fundo de “Um processo simples”</h1>
+  <p class="s">Pré-visualização em direto do site real (servidor Vite). O fundo muda só na secção; os vizinhos ficam como estão.</p>
+
+  <div class="ctx" title="Vizinhos">
+    <i style="background:#e6e6e6">acima #e6e6e6</i><i id="mid">esta</i><i style="background:#f4ece0">abaixo #f4ece0</i>
+  </div>
+
+  <h2>Cores lisas</h2>
+  <div class="sw" id="sw"></div>
+
+  <h2>Outra cor</h2>
+  <div class="row"><label>Escolher</label><input type="color" id="pick" value="#ece8e2"><input type="text" id="hex" value="#ece8e2"></div>
+
+  <h2>Fundo</h2>
+  <div class="seg" id="mode">
+    <button class="b on" data-m="solid">Cor lisa</button>
+    <button class="b" data-m="pearl">Pérola actual</button>
+    <button class="b" data-m="grad">Degradê vertical</button>
+  </div>
+  <div class="row"><label>Degradê: de (topo)</label><input type="color" id="g1" value="#e6e6e6"></div>
+  <div class="row"><label>Degradê: para (fundo)</label><input type="color" id="g2" value="#f4ece0"></div>
+
+  <h2>Transições</h2>
+  <div class="seg">
+    <button class="b on" id="tTop">Fade no topo (#e6e6e6)</button>
+    <button class="b on" id="tBot">Fade em baixo (#f4ece0)</button>
+  </div>
+
+  <h2>Ecrã</h2>
+  <div class="seg" id="screens">
+    <button class="b on" data-w="1440">1440</button><button class="b" data-w="1280">1280</button>
+    <button class="b" data-w="1024">1024</button><button class="b" data-w="820">820</button><button class="b" data-w="390">390</button>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="b" id="go">Ir para a secção</button></div>
+
+  <h2>Escolha actual</h2>
+  <textarea id="out" readonly></textarea>
+</aside>
+<main><iframe id="f" src="/"></iframe></main>
+
+<script>
+const PRESETS = ['#e6e6e6','#e9e6e1','#ebe7e1','#ece8e2','#eeeae4','#f0ebe4','#f1ece5','#f4ece0','#efe9df'];
+const st = { mode:'solid', color:'#ece8e2', g1:'#e6e6e6', g2:'#f4ece0', top:true, bot:true };
+const $ = id => document.getElementById(id), f = $('f');
+const PEARL = 'radial-gradient(circle at 100% 0%, rgba(212,199,176,.14) 0%, transparent 32%), radial-gradient(130% 100% at 100% 0%, #f7f1e7 0%, transparent 62%), radial-gradient(110% 100% at 0% 100%, #d7d0c7 0%, transparent 68%)';
+
+PRESETS.forEach(c => { const b=document.createElement('button'); b.style.background=c; b.textContent=c; b.dataset.c=c; $('sw').appendChild(b); });
+
+function css() {
+  let bg = st.mode==='solid' ? `background:${st.color} !important;`
+    : st.mode==='pearl' ? `background-color:#eae4dc !important;background-image:${PEARL} !important;`
+    : `background:linear-gradient(to bottom,${st.g1},${st.g2}) !important;`;
+  return `#como-funciona{${bg}--blend-to:#f4ece0}
+#como-funciona::after{display:${st.bot?'block':'none'} !important}
+${st.top?`#como-funciona::before{content:'';position:absolute;inset:0 0 auto 0;z-index:-1;height:clamp(6rem,14vw,11rem);pointer-events:none;background:linear-gradient(to bottom,#e6e6e6 0%,rgba(230,230,230,.8) 20%,rgba(230,230,230,.45) 50%,rgba(230,230,230,.15) 78%,transparent 100%)}`:''}`;
+}
+function apply() {
+  const d = f.contentDocument; if (!d) return;
+  let s = d.getElementById('lab-style'); if (!s) { s = d.createElement('style'); s.id='lab-style'; d.head.appendChild(s); }
+  s.textContent = css();
+  const shown = st.mode==='solid' ? st.color : st.mode==='pearl' ? '#eae4dc' : st.g1;
+  $('mid').style.background = shown; $('mid').textContent = st.mode==='solid' ? st.color : st.mode;
+  document.querySelectorAll('#sw button').forEach(b => b.classList.toggle('on', st.mode==='solid' && b.dataset.c===st.color));
+  document.querySelectorAll('#mode button').forEach(b => b.classList.toggle('on', b.dataset.m===st.mode));
+  $('tTop').classList.toggle('on', st.top); $('tBot').classList.toggle('on', st.bot);
+  $('out').value = st.mode==='solid' ? `Fundo liso: ${st.color}` : st.mode==='pearl' ? 'Pérola actual (bg-champagne-pearl)' : `Degradê vertical: ${st.g1} → ${st.g2}`;
+  $('out').value += `\nFade topo: ${st.top?'sim':'não'} · Fade fundo: ${st.bot?'sim':'não'}`;
+}
+function go() { const d=f.contentDocument, s=d&&d.getElementById('como-funciona'); if(!s) return; d.documentElement.style.scrollBehavior='auto'; f.contentWindow.scrollTo(0, s.getBoundingClientRect().top+f.contentWindow.scrollY-120); }
+
+f.addEventListener('load', () => { apply(); setTimeout(go, 400); });
+$('sw').onclick = e => { const c=e.target.dataset.c; if(!c) return; st.mode='solid'; st.color=c; $('pick').value=c; $('hex').value=c; apply(); };
+$('pick').oninput = e => { st.mode='solid'; st.color=e.target.value; $('hex').value=st.color; apply(); };
+$('hex').onchange = e => { if(/^#[0-9a-f]{6}$/i.test(e.target.value)){ st.mode='solid'; st.color=e.target.value; $('pick').value=st.color; apply(); } };
+$('mode').onclick = e => { if(e.target.dataset.m){ st.mode=e.target.dataset.m; apply(); } };
+$('g1').oninput = e => { st.mode='grad'; st.g1=e.target.value; apply(); };
+$('g2').oninput = e => { st.mode='grad'; st.g2=e.target.value; apply(); };
+$('tTop').onclick = () => { st.top=!st.top; apply(); };
+$('tBot').onclick = () => { st.bot=!st.bot; apply(); };
+$('screens').onclick = e => { const w=e.target.dataset.w; if(!w) return; f.style.width=w+'px'; document.querySelectorAll('#screens button').forEach(b=>b.classList.toggle('on',b===e.target)); setTimeout(go,300); };
+$('go').onclick = go;
+</script>
+</body>
+</html>
