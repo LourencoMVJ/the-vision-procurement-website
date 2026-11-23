@@ -5,6 +5,7 @@ import logo from '@/assets/img/logo.png'
 import { Button } from '@/components/ui/Button'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import { useIsPastHero } from '@/hooks/useIsPastHero'
+import { isCurrentPage, isHomePage, resolveHref } from '@/lib/links'
 import { navigation, type NavLink } from '@/data/content'
 
 const SECTION_IDS = [
@@ -26,7 +27,7 @@ export function Navbar() {
   const active = useActiveSection(SECTION_IDS)
   const activeKey = ACTIVE_ALIAS[active] ?? active
   const isPastHero = useIsPastHero()
-  const isSolid = isPastHero || isOpen
+  const isSolid = isPastHero || isOpen || !isHomePage()
   const reduceMotion = useReducedMotion()
 
   const closeMenu = () => setIsOpen(false)
@@ -41,7 +42,7 @@ export function Navbar() {
         }`}
       >
         <a
-          href="#inicio"
+          href={resolveHref('#inicio')}
           aria-label="The Vision Procurement, ir para o início"
           className="shrink-0"
         >
@@ -57,11 +58,11 @@ export function Navbar() {
         <nav aria-label="Navegação principal" className="hidden lg:block">
           <ul className="flex items-center gap-5 xl:gap-7">
             {navigation.links.map((link: NavLink) => {
-              const isActive = link.href === `#${activeKey}`
+              const isActive = isHomePage() ? link.href === `#${activeKey}` : isCurrentPage(link.href)
               return (
                 <li key={link.label} className="group relative">
                   <a
-                    href={link.href}
+                    href={resolveHref(link.href)}
                     aria-current={isActive ? 'true' : undefined}
                     className={`relative flex items-center gap-1 whitespace-nowrap py-2 text-[0.8rem] font-semibold transition-colors hover:text-gold-700 ${
                       isActive ? 'text-ink' : 'text-ink-soft'
@@ -81,7 +82,7 @@ export function Navbar() {
                       {link.children.map((child) => (
                         <li key={child.label}>
                           <a
-                            href={child.href}
+                            href={resolveHref(child.href)}
                             className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-soft hover:bg-gold-100 hover:text-ink"
                           >
                             {child.label}
@@ -99,7 +100,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <div className="hidden sm:block">
             <Button
-              href={navigation.cta.href}
+              href={resolveHref(navigation.cta.href)}
               icon={<ArrowRight size={16} aria-hidden />}
               className="px-5 py-2.5 laptop:px-4 laptop:py-2 laptop:text-[0.8rem]"
             >
@@ -134,7 +135,7 @@ export function Navbar() {
               {navigation.links.map((link) => (
                 <li key={link.label}>
                   <a
-                    href={link.href}
+                    href={resolveHref(link.href)}
                     onClick={closeMenu}
                     className="block rounded-lg px-3 py-3 text-base font-semibold text-ink hover:bg-gold-100"
                   >
@@ -144,7 +145,7 @@ export function Navbar() {
               ))}
             </ul>
             <Button
-              href={navigation.cta.href}
+              href={resolveHref(navigation.cta.href)}
               onClick={closeMenu}
               icon={<ArrowRight size={16} aria-hidden />}
               className="mt-2 w-full"

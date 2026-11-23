@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
 import logoLight from '@/assets/img/logo-light.png'
 import { company, navigation } from '@/data/content'
+import { resolveHref } from '@/lib/links'
 
 const contactItems = [
   { icon: Phone, label: company.phone, href: `tel:${company.phone.replace(/\s/g, '')}` },
@@ -30,7 +31,7 @@ export function Footer() {
           <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-white/70">
             {navigation.links.map((link) => (
               <li key={link.label}>
-                <a href={link.href} className="transition-colors hover:text-gold-400">
+                <a href={resolveHref(link.href)} className="transition-colors hover:text-gold-400">
                   {link.label}
                 </a>
               </li>
