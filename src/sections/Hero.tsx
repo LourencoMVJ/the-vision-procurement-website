@@ -80,7 +80,7 @@ export function Hero() {
           </p>
           <div data-hero className="mt-8 flex flex-wrap gap-3 laptop:mt-6">
             <Button
-              href="/contacto.html"
+              href={`${import.meta.env.BASE_URL}contacto.html`}
               icon={<ArrowRight size={16} aria-hidden />}
               className="laptop:px-5 laptop:py-2.5 laptop:text-[0.82rem]"
             >

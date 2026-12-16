@@ -47,7 +47,7 @@ export function ProductCategories() {
         </ul>
 
         <div data-reveal className="mt-[42px] flex justify-end">
-          <Button variant="white" href="/contacto.html" icon={<ArrowRight size={16} aria-hidden />}>
+          <Button variant="white" href={`${import.meta.env.BASE_URL}contacto.html`} icon={<ArrowRight size={16} aria-hidden />}>
             Saber mais
           </Button>
         </div>

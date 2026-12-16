@@ -49,7 +49,7 @@ export function ShippingModes() {
                   <p className="mt-2 max-w-[17rem] text-sm leading-relaxed text-white/80">{text}</p>
                 </div>
                 <a
-                  href="/contacto.html"
+                  href={`${import.meta.env.BASE_URL}contacto.html`}
                   aria-label={`Pedir cotação para transporte ${title.toLowerCase()}`}
                   className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-white/20 ring-1 ring-white/40 transition-colors after:absolute after:inset-0 after:content-[''] hover:bg-gold-500 hover:text-ink"
                 >

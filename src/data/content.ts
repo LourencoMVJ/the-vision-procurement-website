@@ -57,10 +57,10 @@ export const navigation = {
     },
     { label: 'Produtos', href: '#produtos' },
     { label: 'Como Funciona', href: '#como-funciona' },
-    { label: 'Sobre Nós', href: '/sobre.html' },
-    { label: 'Contacto', href: '/contacto.html' },
+    { label: 'Sobre Nós', href: `${import.meta.env.BASE_URL}sobre.html` },
+    { label: 'Contacto', href: `${import.meta.env.BASE_URL}contacto.html` },
   ] satisfies NavLink[],
-  cta: { label: 'Solicitar Cotação', href: '/contacto.html' },
+  cta: { label: 'Solicitar Cotação', href: `${import.meta.env.BASE_URL}contacto.html` },
 }
 
 export const hero = {

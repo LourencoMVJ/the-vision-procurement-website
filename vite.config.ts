@@ -7,6 +7,8 @@ const fromRoot = (file: string) => fileURLToPath(new URL(file, import.meta.url))
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Em subpasta (GitHub Pages) o fluxo define VITE_BASE; em desenvolvimento fica '/'.
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

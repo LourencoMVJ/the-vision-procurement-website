@@ -119,7 +119,7 @@ export function ProcessColumns() {
 
         <div data-reveal className="mt-14 flex flex-col items-center gap-4 text-center md:mt-20">
           <p className="text-lg font-bold text-ink md:text-xl">Encomende connosco</p>
-          <Button href="/contacto.html" icon={<ArrowRight size={16} aria-hidden />}>
+          <Button href={`${import.meta.env.BASE_URL}contacto.html`} icon={<ArrowRight size={16} aria-hidden />}>
             Pedir cotação
           </Button>
         </div>
